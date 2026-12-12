@@ -1,0 +1,14 @@
+# Scenario 2: crash the audit logger twice (SIGKILL). The supervisor restarts it,
+#             buffered rows are re-sent, no CSV row is lost, and the sensor
+#             timing does not change.
+wait 3
+reset_stats
+wait 3
+status
+kill_logger
+wait 3
+status
+kill_logger
+wait 4
+status
+quit

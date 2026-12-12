@@ -1,0 +1,16 @@
+# Scenario 3: CPU stress at low priority -> the sensor stays on schedule.
+#             Then a power cut long enough to drain the backup battery
+#             below 20 % -> SURVIVAL MODE (WiFi off, dashboard every 5 s).
+wait 3
+status
+reset_stats
+stress_on
+wait 5
+status
+cut_power
+wait 50
+status
+stress_off
+restore_power
+wait 3
+quit

@@ -1,0 +1,14 @@
+# build output
+build/
+*.o
+
+# files VitaGuard writes at run time
+vitaguard_log.csv
+vitaguard_log.prev.csv
+events.log
+
+# editor / OS clutter
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

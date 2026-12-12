@@ -1,0 +1,12 @@
+# Scenario 1: power cut -> WARNING -> CRITICAL -> backup battery ON
+#             -> temperature recovers -> NORMAL -> event report in events.log
+# Run:  ./vitaguard < scenarios/1_power_cut.txt      ("wait N" = N real seconds)
+wait 3
+status
+cut_power
+wait 35
+status
+restore_power
+wait 4
+status
+quit
