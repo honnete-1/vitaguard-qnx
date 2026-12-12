@@ -18,7 +18,10 @@ static volatile unsigned long burn;
 
 int stress_thread_count(void)
 {
-    long n = sysconf(_SC_NPROCESSORS_ONLN);
+    long n = 1;
+#ifdef _SC_NPROCESSORS_ONLN
+    n = sysconf(_SC_NPROCESSORS_ONLN);   /* how many CPU cores are online */
+#endif
     if (n < 1) n = 1;
     if (n > MAX_STRESS_THREADS) n = MAX_STRESS_THREADS;
     return (int)n;

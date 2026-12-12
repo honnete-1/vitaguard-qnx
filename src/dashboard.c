@@ -49,11 +49,13 @@ void dash_init(bool use_ansi)
     ansi = use_ansi;
     if (!ansi)
         return;
-    struct winsize ws;
+#ifdef TIOCGWINSZ
+    struct winsize ws;                    /* ask the terminal for its size */
     if (ioctl(STDOUT_FILENO, TIOCGWINSZ, &ws) == 0 && ws.ws_row > PANEL_LINES + 4) {
         term_rows = ws.ws_row;
         term_cols = ws.ws_col > 20 ? ws.ws_col : term_cols;
     }
+#endif
     /* clear screen, keep the top PANEL_LINES fixed, let the rest scroll */
     printf("\033[2J\033[%d;%dr\033[%d;1H", PANEL_LINES + 1, term_rows, term_rows);
     fflush(stdout);
