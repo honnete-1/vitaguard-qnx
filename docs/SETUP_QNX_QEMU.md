@@ -21,7 +21,7 @@ QNX system and start from its shell.
 | QEMU | not installed | installed inside Ubuntu (step 3) |
 | WSL | Ubuntu 20.04, **WSL 1** | QNX's own Windows guide uses **WSL 2** |
 | CPU virtualization (VT-x) | **disabled in firmware** | WSL 2 and fast QEMU (KVM) need it on |
-| Free space | C: 4 GB, D: 25 GB | SDP + image need several GB: put WSL on D: |
+| Free space | C: 4 GB, D: 25 GB | SDP + image need several GB: new Ubuntu goes on D: |
 | gcc / make in WSL | gcc 9.4, make | Linux build works today |
 
 QNX supports `mkqnximage --type=qemu` on **Ubuntu** hosts (official table:
@@ -31,29 +31,50 @@ QEMU / Ubuntu / x86-64, AArch64). On Windows, that means Ubuntu inside **WSL 2**
 
 ## 1. One-time Windows preparation (you do this)
 
-### 1a. Turn on CPU virtualization (Intel VT-x) in the BIOS/UEFI
-Your CPU (Intel Core i7-10510U) supports VT-x, but it is switched off.
-1. Restart the PC and open the BIOS setup (on HP laptops: press **Esc**, then **F10**).
-2. Find **Virtualization Technology (VTx)** (often under *Advanced* or *System Configuration*), set **Enabled**.
-3. Save and exit (F10).
-4. In PowerShell, check: `(Get-CimInstance Win32_Processor).VirtualizationFirmwareEnabled` should print `True`.
-
-### 1b. Move Ubuntu to drive D: and switch it to WSL 2
-C: has only 4 GB free, which is not enough for the SDP. In **PowerShell**:
+### 1a. Enable the Windows "Virtual Machine Platform" feature
+Open **PowerShell as Administrator** (Start menu, type PowerShell, right-click,
+*Run as administrator*) and run:
 ```powershell
-wsl --shutdown
-wsl --export Ubuntu-20.04 D:\wsl\ubuntu-backup.tar
-wsl --unregister Ubuntu-20.04
-wsl --import Ubuntu-20.04 D:\wsl\Ubuntu-20.04 D:\wsl\ubuntu-backup.tar --version 2
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
 ```
-(`--unregister` deletes the copy on C: **after** the export has saved it to D:.
-Check that `D:\wsl\ubuntu-backup.tar` exists and is large before running it.)
-After import, your default user may become `root`; that is fine for this project.
+If it is already enabled this changes nothing. Don't restart yet: 1b restarts anyway.
 
-> If you would rather keep WSL 1 and not touch the BIOS: SDP's Linux tools
-> (qcc, mkqnximage) should still run in WSL 1, but QEMU then has no hardware
-> acceleration and no KVM, and QNX documents no WSL 1 path. Treat that as an
-> untested fallback.
+### 1b. Turn on CPU virtualization (Intel VT-x) in the BIOS
+This PC is an **HP ProBook 450 G7** (Intel Core i7-10510U). The CPU supports
+VT-x, but it is switched off in the BIOS.
+1. Save your work and **restart** Windows.
+2. As soon as the screen goes dark, tap **Esc** repeatedly until the *Startup Menu* appears.
+3. Press **F10** (BIOS Setup).
+4. Go to **Advanced** -> **System Options**.
+5. Tick **Virtualization Technology (VTx)**. (Leave the other options as they are.)
+6. Go to **Main** -> **Save Changes and Exit** (or press **F10**), and confirm **Yes**.
+7. Back in Windows, check in PowerShell:
+   `(Get-CimInstance Win32_Processor).VirtualizationFirmwareEnabled` should print `True`.
+
+### 1c. Install a fresh Ubuntu 24.04 on drive D: as WSL 2
+WSL itself is already up to date on this PC (WSL 3.0.5, default version 2).
+C: has only about 4 GB free, so the new Ubuntu goes on D:. Your existing
+**Ubuntu-20.04 (WSL 1) is not touched**: your other projects stay where they are.
+In normal PowerShell:
+```powershell
+wsl --install -d Ubuntu-24.04 --location D:\wsl\Ubuntu-24.04
+```
+Choose a Linux user name and password when asked. That is your own Linux
+password, used for `sudo`. Then check it really is WSL 2:
+```powershell
+wsl -l -v
+```
+`Ubuntu-24.04` should show `VERSION 2`. From now on, open the QNX work with
+`wsl -d Ubuntu-24.04`. Every command in steps 2 to 7 runs there.
+
+Install the basic build tools in the new Ubuntu:
+```bash
+sudo apt update && sudo apt install -y build-essential make
+```
+
+> Fallback without touching the BIOS (not used): SDP's Linux tools should
+> still run in WSL 1, but QEMU then has no hardware acceleration, and QNX
+> documents no WSL 1 path.
 
 ---
 
