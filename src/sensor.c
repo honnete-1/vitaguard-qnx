@@ -32,7 +32,7 @@
 #define TEMP_CLAMP_MAX_C       25.0
 
 #define BATTERY_DRAIN_PCT_PER_S          0.40  /* compressor on battery          */
-#define BATTERY_DRAIN_SURVIVAL_PCT_PER_S 0.25  /* loads shed: drains slower      */
+#define BATTERY_DRAIN_SURVIVAL_PCT_PER_S 0.10  /* loads shed: battery lasts longer */
 #define BATTERY_RECHARGE_PCT_PER_S       0.05  /* on mains: slow recharge        */
 
 #define SIM_DT_S ((double)SENSOR_PERIOD_MS / 1000.0 * DEMO_SPEED)  /* = 1.0 */

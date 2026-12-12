@@ -91,6 +91,24 @@ int vg_start_thread(pthread_t *t, const char *name, int prio,
     return 0;
 }
 
+/* WSL 1 runs Linux programs on the Windows kernel. Its kernel version string
+ * contains "Microsoft" (WSL 2 and real Linux do not). Always false on QNX. */
+static bool running_on_wsl1(void)
+{
+#ifdef __linux__
+    char buf[128] = "";
+    FILE *f = fopen("/proc/sys/kernel/osrelease", "r");
+    if (f) {
+        if (!fgets(buf, sizeof(buf), f))
+            buf[0] = '\0';
+        fclose(f);
+    }
+    return strstr(buf, "Microsoft") != NULL;
+#else
+    return false;
+#endif
+}
+
 static void on_signal(int sig)
 {
     (void)sig;
@@ -121,10 +139,14 @@ int main(int argc, char **argv)
     /* --- 1. shared state --- */
     /* Priority inheritance: if a low-priority thread holds the lock, it is
      * temporarily boosted so a high-priority thread never waits long.
-     * (QNX mutexes do this by default; we ask for it explicitly.)          */
+     * (QNX mutexes do this by default; we ask for it explicitly.)
+     * Exception: WSL 1 (Linux emulated on Windows) sometimes loses wake-ups
+     * on such mutexes (we measured hangs), so there we use a plain mutex.  */
+    bool wsl1 = running_on_wsl1();
     pthread_mutexattr_t ma;
     pthread_mutexattr_init(&ma);
-    pthread_mutexattr_setprotocol(&ma, PTHREAD_PRIO_INHERIT);
+    if (!wsl1)
+        pthread_mutexattr_setprotocol(&ma, PTHREAD_PRIO_INHERIT);
     pthread_mutex_init(&g_state.lock, &ma);
     pthread_mutexattr_destroy(&ma);
 
@@ -141,6 +163,8 @@ int main(int argc, char **argv)
     dash_init(ansi);
     supervisor_init(argv[0]);
     dash_log("VitaGuard starting (DEMO TIME %dx). Type 'help' for commands.", DEMO_SPEED);
+    if (wsl1)
+        dash_log("[WARN] WSL 1 detected: priority inheritance off, priorities not enforced by Windows");
 
     /* --- 2. threads, highest priority first --- */
     pthread_t t_sensor, t_alert, t_decision, t_super, t_command, t_dash, t_log;

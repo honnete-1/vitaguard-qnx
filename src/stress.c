@@ -16,6 +16,18 @@
 /* volatile so the compiler really does the useless work */
 static volatile unsigned long burn;
 
+/* On/off switch read by the hog threads. A simple flag (no mutex), so N
+ * spinning threads never compete for the shared-state lock.            */
+static volatile sig_atomic_t stress_enabled;
+
+void stress_set(bool on)
+{
+    stress_enabled = on;
+    vg_lock();
+    g_state.d.stress_on = on;      /* for the dashboard */
+    vg_unlock();
+}
+
 int stress_thread_count(void)
 {
     long n = 1;
@@ -31,17 +43,13 @@ void *stress_thread(void *arg)
 {
     (void)arg;
     while (g_running) {
-        vg_lock();
-        bool on = g_state.d.stress_on;
-        vg_unlock();
-
-        if (!on) {
+        if (!stress_enabled) {
             sleep_ms(50);                       /* idle: cost nothing */
             continue;
         }
         /* busy: burn CPU for ~a few ms, then look at the flag again */
         double until = now_ms() + 5.0;
-        while (now_ms() < until)
+        while (now_ms() < until && stress_enabled)
             for (int i = 0; i < 1000; i++)
                 burn = burn + (unsigned long)i;
     }

@@ -8,6 +8,7 @@
  *   4. sends alerts on TRANSITIONS only (plus timed reminders)
  *   5. builds an event report for each incident (written by alert.c)
  */
+#include <math.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -163,10 +164,12 @@ void *decision_thread(void *arg)
         }
         if (r.survival_changed) {
             if (r.survival) {
+                /* round DOWN for display, so 19.96 % shows as 19.9 % (not "20.0 % < 20 %") */
+                double shown = floor(d.battery_pct * 10.0) / 10.0;
                 alert_line("[SURVIVAL] battery %.1f%% < 20%%: SURVIVAL MODE ON - WiFi OFF, "
-                           "dashboard refresh every 5 s", d.battery_pct);
+                           "dashboard refresh every 5 s", shown);
                 alert_sms("health worker", "Fridge 1 backup battery low (%.1f%%): survival mode ON "
-                          "to keep the compressor running longer.", d.battery_pct);
+                          "to keep the compressor running longer.", shown);
             } else {
                 alert_line("[SURVIVAL] survival mode OFF - WiFi ON, normal dashboard refresh");
             }

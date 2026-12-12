@@ -172,5 +172,6 @@ void *log_client_thread(void *arg);
 /* stress.c */
 void *stress_thread(void *arg);
 int   stress_thread_count(void);
+void  stress_set(bool on);
 
 #endif /* VITAGUARD_H */

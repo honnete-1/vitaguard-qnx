@@ -12,3 +12,4 @@ events.log
 *.swp
 .DS_Store
 Thumbs.db
+log_*.csv

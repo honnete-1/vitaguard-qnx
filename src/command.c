@@ -82,15 +82,11 @@ static void execute(char *line)
         else
             dash_log("[DEMO] no logger process to kill");
     } else if (strcmp(cmd, "stress_on") == 0) {
-        vg_lock();
-        g_state.d.stress_on = true;
-        vg_unlock();
+        stress_set(true);
         dash_log("[DEMO] CPU stress ON (%d hog threads at priority %d)",
                  stress_thread_count(), PRIO_STRESS);
     } else if (strcmp(cmd, "stress_off") == 0) {
-        vg_lock();
-        g_state.d.stress_on = false;
-        vg_unlock();
+        stress_set(false);
         dash_log("[DEMO] CPU stress OFF");
     } else if (strcmp(cmd, "reset_stats") == 0) {
         vg_lock();
