@@ -87,16 +87,19 @@ QNX for the microkernel isolation and its native message passing.)
 | Platform | Normal: max sensor lateness | Under `stress_on` | Logger crash |
 |---|---|---|---|
 | Linux build in **WSL 1** (Windows 10, i7-10510U, 8 hog threads) | max 1.4–1.8 ms, 0 missed | max 54–60 ms late; 179–254 of ~620 ticks missed | 2 crashes, restarted in < 1 s, 0 rows lost, timing unchanged (max 1.4 ms) |
+| Linux build in **WSL 2** (Ubuntu 24.04, kernel 6.18, gcc 13.3, run as root, same PC) | max 0.72 ms, 0 missed | max 4.5 ms late, 0 of 580 ticks missed | 2 crashes, restarted in < 1 s, 0 rows lost, timing unchanged (max 0.37 ms) |
 | **QNX 8.0 in QEMU** | `TODO: measure` | `TODO: measure` | `TODO: measure` |
 
 Note: WSL 1 accepts the `SCHED_FIFO` calls, but WSL 1 is not a real Linux
 kernel. The Windows scheduler underneath does not apply those priorities, which
 explains the misses under load. VitaGuard detects WSL 1 and says so on the
-dashboard. The QNX row is what the demo is for.
+dashboard. WSL 2 is a real Linux kernel, so as root the priorities are enforced
+and the sensor keeps its schedule under load: Linux can do this too. The QNX
+row is what the demo is for.
 
 ## Build and run
 
-### Linux (tested: Ubuntu 20.04 in WSL 1, gcc 9.4)
+### Linux (tested: Ubuntu 20.04 in WSL 1 with gcc 9.4, and Ubuntu 24.04 in WSL 2 with gcc 13.3)
 ```bash
 make linux            # zero warnings with -Wall -Wextra
 make test             # 76 checks, ALL TESTS PASSED

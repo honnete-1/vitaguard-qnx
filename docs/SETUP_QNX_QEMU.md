@@ -1,6 +1,8 @@
 # Setting up QNX SDP 8.0 + QEMU on Windows (for VitaGuard)
 
-> **Status (12 Dec 2026): QNX part NOT yet run on this machine.**
+> **Status (14 Dec 2026): step 1 done (VT-x on, Ubuntu 24.04 WSL 2 on D:,
+> build tools + QEMU installed, Linux build re-tested there). Steps 2-7 (QNX)
+> NOT yet run: they wait for the myQNX login.**
 > The commands below come from QNX's official documentation (links at the bottom).
 > The Linux build of VitaGuard is fully built and tested. The QNX steps are
 > written down here but still need your myQNX login to complete. Once they
@@ -18,9 +20,9 @@ QNX system and start from its shell.
 | Item | Found | What it means |
 |---|---|---|
 | QNX SDP 8.0 | not installed | needs your myQNX account + licence |
-| QEMU | not installed | installed inside Ubuntu (step 3) |
-| WSL | Ubuntu 20.04, **WSL 1** | QNX's own Windows guide uses **WSL 2** |
-| CPU virtualization (VT-x) | **disabled in firmware** | WSL 2 and fast QEMU (KVM) need it on |
+| QEMU | 8.2.2 installed in Ubuntu-24.04 (14 Dec) | step 3 done |
+| WSL | Ubuntu 20.04 (WSL 1) + **Ubuntu-24.04 (WSL 2) on D:** (14 Dec) | QNX's own Windows guide uses **WSL 2** |
+| CPU virtualization (VT-x) | was disabled; **enabled 14 Dec** | WSL 2 runs; no KVM inside WSL 2 on Windows 10 (see step 4) |
 | Free space | C: 4 GB, D: 25 GB | SDP + image need several GB: new Ubuntu goes on D: |
 | gcc / make in WSL | gcc 9.4, make | Linux build works today |
 
@@ -42,14 +44,20 @@ If it is already enabled this changes nothing. Don't restart yet: 1b restarts an
 ### 1b. Turn on CPU virtualization (Intel VT-x) in the BIOS
 This PC is an **HP ProBook 450 G7** (Intel Core i7-10510U). The CPU supports
 VT-x, but it is switched off in the BIOS.
-1. Save your work and **restart** Windows.
-2. As soon as the screen goes dark, tap **Esc** repeatedly until the *Startup Menu* appears.
-3. Press **F10** (BIOS Setup).
-4. Go to **Advanced** -> **System Options**.
-5. Tick **Virtualization Technology (VTx)**. (Leave the other options as they are.)
-6. Go to **Main** -> **Save Changes and Exit** (or press **F10**), and confirm **Yes**.
-7. Back in Windows, check in PowerShell:
-   `(Get-CimInstance Win32_Processor).VirtualizationFirmwareEnabled` should print `True`.
+1. Save your work. Getting into the BIOS (what worked on this PC):
+   - `shutdown /r /fw /t 0` failed here with error 203, and the Esc key at
+     restart was hard to time.
+   - Instead: Settings -> Update & Security -> Recovery -> Advanced startup ->
+     **Restart now** -> Troubleshoot -> Advanced options -> **UEFI Firmware Settings** -> Restart.
+   - Other option: shut down fully, press power, and tap **F10** straight away.
+2. Go to **Advanced** -> **System Options**.
+3. Tick **Virtualization Technology (VTx)**. (Leave the other options as they are.)
+4. Press **F10** and confirm **Yes**.
+5. Back in Windows, check it. Note that once the Windows hypervisor is running
+   (after 1a), `VirtualizationFirmwareEnabled` reports **False** even though
+   VT-x is on, because Windows itself is using VT-x. Check this instead:
+   `(Get-CimInstance Win32_ComputerSystem).HypervisorPresent` should print `True`,
+   and `systeminfo` says "A hypervisor has been detected".
 
 ### 1c. Install a fresh Ubuntu 24.04 on drive D: as WSL 2
 WSL itself is already up to date on this PC (WSL 3.0.5, default version 2).
@@ -122,7 +130,13 @@ Then close and reopen the Ubuntu terminal.
 ---
 
 ## 4. Create and boot the QNX 8.0 image with mkqnximage
-We use **x86_64**: it matches the Intel CPU, so QEMU can use KVM acceleration.
+We use **x86_64** because it matches the Intel CPU.
+
+**No KVM on this PC:** Windows 10 does not pass VT-x through to WSL 2 (nested
+virtualization in WSL 2 needs Windows 11). Inside Ubuntu-24.04 there is no
+`vmx` CPU flag and no `/dev/kvm` (checked 14 Dec 2026). So QEMU runs QNX with
+software emulation (TCG). That is slower, and the timing numbers measured
+inside it include emulation jitter. Report them as "QNX 8.0 in QEMU (TCG, no KVM)".
 ```bash
 mkdir -p ~/vg-qnx && cd ~/vg-qnx
 mkqnximage --help=brief              # see every option on your install
