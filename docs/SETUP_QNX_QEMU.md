@@ -155,7 +155,7 @@ cd ~/vg-qnx
 rm -f /dev/kvm
 mkqnximage --noprompt --run        # console in this terminal; quit QEMU with Ctrl+A then X
 # or in the background:   mkqnximage --noprompt --run=-h
-mkqnximage --getip                 # e.g. 192.168.122.203
+mkqnximage --getip                 # prints the VM's address on QEMU's private virtual network
 ```
 QNX boots in about 20 seconds here ("Startup complete"). Users: `root`/`root`.
 `/data` is read-write. We use `/data/vitaguard`.

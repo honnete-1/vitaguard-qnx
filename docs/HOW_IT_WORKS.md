@@ -173,6 +173,10 @@ event report struct, and the prototypes of every thread function.
 - `rules_describe()`: turns the result into a sentence such as
   "temp 9.4 C above 8 C for 45 s".
 - `status_name()`: NORMAL / WARNING / CRITICAL as text.
+- The thresholds and reminder intervals in `rules.h` are **demo values**,
+  compressed to seconds so a scenario fits in a short video. A real deployment
+  would take them from national guidelines, in minutes, with far fewer
+  reminders to the district hospital.
 
 ### `src/main.c`
 - `running_on_wsl1()`: detects WSL 1 (see section 2).

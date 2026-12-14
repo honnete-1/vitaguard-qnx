@@ -11,12 +11,23 @@ Runs on **QNX SDP 8.0** (in QEMU) and, for quick logic tests, on Linux.
 ---
 
 ## The problem
-Most vaccines must be stored between 2 °C and 8 °C. Both heat and freezing can
-damage them, and the damage is often invisible.
-
-- `TODO(verify + cite)`: share of vaccines wasted due to cold-chain failures
-- `TODO(verify + cite)`: how often clinics in the region lose grid power
-- `TODO(verify + cite)`: share of health facilities with reliable electricity
+- "Almost all vaccines used in immunization programmes are licensed for storage
+  within the traditional cold chain of 2 °C to 8 °C." (WHO)
+  [source](https://www.who.int/teams/health-product-policy-and-standards/standards-and-specifications/norms-and-standards/vaccine-standardization/extended-controlled-temperature-conditions)
+- "Close to 1 billion people in low- and lower-middle-income countries are
+  estimated to be served by health-care facilities without reliable electricity
+  or with no electricity at all, and in sub-Saharan Africa only half of hospitals
+  have reliable electricity." (WHO fact sheet, 31 Aug 2023)
+  [source](https://www.who.int/news-room/fact-sheets/detail/electricity-in-health-care-facilities)
+- "At least 15% of health-care facilities in sub-Saharan Africa have no access
+  to electricity, and only 40% have reliable electricity." (WHO, World Bank,
+  IRENA and SEforALL, *Energizing Health* report, 2023)
+  [source](https://www.who.int/teams/environment-climate-change-and-health/air-quality-energy-and-health/sectoral-interventions/health-care-facility-electrification/health-equity)
+- "A literature review of 45 studies found vaccines were exposed to temperatures
+  below the recommended range during storage in 37.1% of studies from
+  lower-income countries (33% in wealthier countries)." (Hanson et al.,
+  *Vaccine*, 2017)
+  [source](https://www.technet-21.org/en/resources/journal-article/is-freezing-in-the-vaccine-cold-chain-an-ongoing-issue-a-literature-review)
 
 In a rural clinic, a power cut at night or a door left open can go unnoticed
 for hours, and there may be no internet connection to raise an alarm.
@@ -152,6 +163,13 @@ Scenario scripts: `scenarios/1_power_cut.txt`, `2_kill_logger.txt`,
 Demo time runs at **10×** (shown as `DEMO TIME 10x`), and the warming rates are
 deliberately faster than a real fridge. Both are named constants
 (`DEMO_SPEED` in `include/vitaguard.h`, rates at the top of `src/sensor.c`).
+
+**Thresholds and alert intervals are demo values.** The thresholds (30 s / 120 s
+above 8 °C, 60 s door open) and reminder intervals (10 s / 30 s) are compressed
+so the whole scenario fits in a short demo. In a real deployment they would be
+configured from national guidelines and set in minutes, not seconds, and
+reminders to the district hospital would be much less frequent. They are named
+constants in `include/rules.h`.
 
 ## Output files
 - `vitaguard_log.csv`: `seq,timestamp,temp_c,door,mains_power,backup_on,battery_pct,status,action`
