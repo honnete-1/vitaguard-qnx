@@ -1,0 +1,13 @@
+tid thread name          prio STATE         
+  1 1                     10r NANOSLEEP     
+  2 supervisor            14f REPLY         
+  3 log_client            10f NANOSLEEP     
+  4 sensor                20f NANOSLEEP     
+  5 alert                 18f CONDVAR       
+  6 decision              15f NANOSLEEP     
+  7 dashboard             12f NANOSLEEP     
+  8 command               13f REPLY         
+  9 stress                 9f NANOSLEEP     
+ 10 stress                 9f NANOSLEEP     
+ 11 stress                 9f NANOSLEEP     
+ 12 stress                 9f NANOSLEEP     

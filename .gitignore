@@ -13,3 +13,6 @@ events.log
 .DS_Store
 Thumbs.db
 log_*.csv
+
+# keep the saved QNX evidence (it uses the same file names as run-time output)
+!docs/results/**

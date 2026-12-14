@@ -52,6 +52,11 @@ int main(int argc, char **argv)
         perror("vg_logger: cannot open " CSV_FILE);
         return 1;
     }
+    /* In "a" (append) mode, where the file position starts is up to the OS:
+     * Linux starts at the end, QNX starts at 0 until the first write. So jump
+     * to the end ourselves before asking "is the file empty?". Without this,
+     * QNX re-wrote the header line after every logger restart. */
+    fseek(csv, 0, SEEK_END);
     if (ftell(csv) == 0) {                 /* new, empty file: write the header */
         fputs(CSV_HEADER, csv);
         fflush(csv);

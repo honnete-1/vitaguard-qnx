@@ -263,6 +263,11 @@ QNX: `name_open`, `MsgSend`, `name_attach`, `MsgReceive`, `MsgReply`
   `vitaguard_log.prev.csv`; otherwise reads the last sequence number
   (`last_seq_in_file()`), opens the CSV in append mode, registers the name, and
   loops: receive → write + `fflush` → reply.
+- Lesson learned on QNX: after opening a file in append mode, *where the file
+  position starts* is up to the OS (Linux: at the end; QNX: at 0 until the first
+  write). The logger used to ask "position 0?" to decide whether to write the
+  column header, so on QNX the header was repeated after every restart. It now
+  does `fseek(csv, 0, SEEK_END)` first, which behaves the same on both systems.
 
 ### `tests/test_decision.c`
 76 checks of `rules_step()`: each of the 5 rules, edges at exactly 8.0 °C,

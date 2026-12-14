@@ -1,0 +1,195 @@
+===== scenario 1_power_cut =====
+T+00:00:00 VitaGuard starting (DEMO TIME 10x). Type 'help' for commands.
+T+00:00:00 SCHED_FIFO priorities accepted by the OS: sensor 20, alert 18, decision 15, command 13, dashboard 12, log 10, stress 9
+T+00:00:00 [SUPERVISOR] started vg_logger (pid 1490967)
+T+00:00:01 [STATUS] NORMAL | temp 4.49 C | door CLOSED | mains ON | backup OFF 100% | alarm OFF | wifi ON
+T+00:00:01 [TIMING] sensor ticks 1 | late now 0.745 ms | max last 10 s 0.745 ms | max 0.745 ms | missed(>10 ms) 0 | logger pid 1490967 rows 0 pending 1 lost 0 restarts 0 | stress OFF
+T+00:00:30 [STATUS] NORMAL | temp 4.51 C | door CLOSED | mains ON | backup OFF 100% | alarm OFF | wifi ON
+T+00:00:30 [TIMING] sensor ticks 30 | late now 0.747 ms | max last 10 s 1.151 ms | max 1.151 ms | missed(>10 ms) 0 | logger pid 1490967 rows 3 pending 0 lost 0 restarts 0 | stress OFF
+T+00:00:30 [DEMO] mains power CUT
+T+00:00:31 [STATUS] NORMAL | temp 4.54 C | door CLOSED | mains OFF | backup OFF 100% | alarm OFF | wifi ON
+T+00:00:31 [TIMING] sensor ticks 31 | late now 0.456 ms | max last 10 s 1.151 ms | max 1.151 ms | missed(>10 ms) 0 | logger pid 1490967 rows 5 pending 0 lost 0 restarts 0 | stress OFF
+T+00:01:01 [STATUS] NORMAL | temp 5.70 C | door CLOSED | mains OFF | backup OFF 100% | alarm OFF | wifi ON
+T+00:01:01 [TIMING] sensor ticks 61 | late now 0.966 ms | max last 10 s 1.415 ms | max 1.415 ms | missed(>10 ms) 0 | logger pid 1490967 rows 8 pending 0 lost 0 restarts 0 | stress OFF
+T+00:01:32 [STATUS] NORMAL | temp 7.00 C | door CLOSED | mains OFF | backup OFF 100% | alarm OFF | wifi ON
+T+00:01:32 [TIMING] sensor ticks 92 | late now 0.699 ms | max last 10 s 1.732 ms | max 1.732 ms | missed(>10 ms) 0 | logger pid 1490967 rows 11 pending 0 lost 0 restarts 0 | stress OFF
+T+00:02:02 [STATUS] NORMAL | temp 8.28 C | door CLOSED | mains OFF | backup OFF 100% | alarm OFF | wifi ON
+T+00:02:02 [TIMING] sensor ticks 122 | late now 0.997 ms | max last 10 s 1.732 ms | max 1.732 ms | missed(>10 ms) 0 | logger pid 1490967 rows 14 pending 0 lost 0 restarts 0 | stress OFF
+T+00:02:26 [STATUS] NORMAL -> WARNING: temp 9.3 C above 8 C for 30 s
+T+00:02:26 [SIMULATED SMS] to health worker: Fridge 1 WARNING: temp 9.3 C above 8 C for 30 s. Please check the fridge.
+T+00:02:32 [STATUS] WARNING | temp 9.49 C | door CLOSED | mains OFF | backup OFF 100% | alarm OFF | wifi ON
+T+00:02:32 [TIMING] sensor ticks 152 | late now 1.132 ms | max last 10 s 1.732 ms | max 1.732 ms | missed(>10 ms) 0 | logger pid 1490967 rows 18 pending 0 lost 0 restarts 0 | stress OFF
+T+00:02:56 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 WARNING: temp 10.4 C above 8 C for 60 s. Please check the fridge.
+T+00:03:03 [STATUS] WARNING | temp 10.75 C | door CLOSED | mains OFF | backup OFF 100% | alarm OFF | wifi ON
+T+00:03:03 [TIMING] sensor ticks 183 | late now 1.085 ms | max last 10 s 1.732 ms | max 1.732 ms | missed(>10 ms) 0 | logger pid 1490967 rows 21 pending 0 lost 0 restarts 0 | stress OFF
+T+00:03:26 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 WARNING: temp 11.7 C above 8 C for 90 s. Please check the fridge.
+T+00:03:33 [STATUS] WARNING | temp 12.04 C | door CLOSED | mains OFF | backup OFF 100% | alarm OFF | wifi ON
+T+00:03:33 [TIMING] sensor ticks 213 | late now 0.954 ms | max last 10 s 1.354 ms | max 1.732 ms | missed(>10 ms) 0 | logger pid 1490967 rows 24 pending 0 lost 0 restarts 0 | stress OFF
+T+00:03:56 [STATUS] WARNING -> CRITICAL: temp 12.9 C above 8 C for 120 s
+T+00:03:56 [SIMULATED SMS] to health worker: Fridge 1 CRITICAL: temp 12.9 C above 8 C for 120 s. Backup battery + alarm ON.
+T+00:03:56 [SIMULATED SMS] to district hospital: Fridge 1 CRITICAL: temp 12.9 C above 8 C for 120 s. Health worker notified.
+T+00:03:56 [RELAY] backup battery ON (simulated relay)
+T+00:03:56 [ALARM] local alarm ON (simulated buzzer and light)
+T+00:04:04 [STATUS] CRITICAL | temp 12.25 C | door CLOSED | mains OFF | backup ON 97% | alarm ON | wifi ON
+T+00:04:04 [TIMING] sensor ticks 244 | late now 1.075 ms | max last 10 s 1.468 ms | max 1.732 ms | missed(>10 ms) 0 | logger pid 1490967 rows 30 pending 0 lost 0 restarts 0 | stress OFF
+T+00:04:06 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 CRITICAL: temp 12.1 C above 8 C for 130 s. Backup battery + alarm ON.
+T+00:04:06 [SIMULATED SMS] to district hospital: (reminder) still Fridge 1 CRITICAL: temp 12.1 C above 8 C for 130 s. Health worker notified.
+T+00:04:16 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 CRITICAL: temp 11.4 C above 8 C for 140 s. Backup battery + alarm ON.
+T+00:04:16 [SIMULATED SMS] to district hospital: (reminder) still Fridge 1 CRITICAL: temp 11.4 C above 8 C for 140 s. Health worker notified.
+T+00:04:26 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 CRITICAL: temp 10.5 C above 8 C for 150 s. Backup battery + alarm ON.
+T+00:04:26 [SIMULATED SMS] to district hospital: (reminder) still Fridge 1 CRITICAL: temp 10.5 C above 8 C for 150 s. Health worker notified.
+T+00:04:34 [STATUS] CRITICAL | temp 9.88 C | door CLOSED | mains OFF | backup ON 85% | alarm ON | wifi ON
+T+00:04:34 [TIMING] sensor ticks 274 | late now 1.061 ms | max last 10 s 1.468 ms | max 1.732 ms | missed(>10 ms) 0 | logger pid 1490967 rows 33 pending 0 lost 0 restarts 0 | stress OFF
+T+00:04:36 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 CRITICAL: temp 9.7 C above 8 C for 160 s. Backup battery + alarm ON.
+T+00:04:36 [SIMULATED SMS] to district hospital: (reminder) still Fridge 1 CRITICAL: temp 9.7 C above 8 C for 160 s. Health worker notified.
+T+00:04:46 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 CRITICAL: temp 8.9 C above 8 C for 170 s. Backup battery + alarm ON.
+T+00:04:46 [SIMULATED SMS] to district hospital: (reminder) still Fridge 1 CRITICAL: temp 8.9 C above 8 C for 170 s. Health worker notified.
+T+00:04:56 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 CRITICAL: temp 8.1 C above 8 C for 180 s. Backup battery + alarm ON.
+T+00:04:56 [SIMULATED SMS] to district hospital: (reminder) still Fridge 1 CRITICAL: temp 8.1 C above 8 C for 180 s. Health worker notified.
+T+00:05:05 [STATUS] CRITICAL | temp 7.38 C | door CLOSED | mains OFF | backup ON 72% | alarm ON | wifi ON
+T+00:05:05 [TIMING] sensor ticks 305 | late now 0.878 ms | max last 10 s 1.468 ms | max 1.732 ms | missed(>10 ms) 0 | logger pid 1490967 rows 36 pending 0 lost 0 restarts 0 | stress OFF
+T+00:05:06 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 CRITICAL: recovering: 9/10 s inside 2-8 C. Backup battery + alarm ON.
+T+00:05:06 [SIMULATED SMS] to district hospital: (reminder) still Fridge 1 CRITICAL: recovering: 9/10 s inside 2-8 C. Health worker notified.
+T+00:05:07 [STATUS] CRITICAL -> NORMAL: all readings within limits
+T+00:05:07 [SIMULATED SMS] to health worker: Fridge 1 back to NORMAL (7.2 C). Event report #1 in events.log: vaccines flagged for your review.
+T+00:05:07 [ALARM] local alarm OFF (simulated buzzer and light)
+T+00:05:07 [REPORT] event report #1 written to events.log
+T+00:05:35 [STATUS] NORMAL | temp 4.97 C | door CLOSED | mains OFF | backup ON 60% | alarm OFF | wifi ON
+T+00:05:35 [TIMING] sensor ticks 335 | late now 0.762 ms | max last 10 s 1.516 ms | max 1.732 ms | missed(>10 ms) 0 | logger pid 1490967 rows 41 pending 0 lost 0 restarts 0 | stress OFF
+T+00:06:05 [STATUS] NORMAL | temp 4.99 C | door CLOSED | mains OFF | backup ON 48% | alarm OFF | wifi ON
+T+00:06:05 [TIMING] sensor ticks 365 | late now 0.545 ms | max last 10 s 1.516 ms | max 1.732 ms | missed(>10 ms) 0 | logger pid 1490967 rows 44 pending 0 lost 0 restarts 0 | stress OFF
+T+00:06:24 [STATUS] NORMAL | temp 5.02 C | door CLOSED | mains OFF | backup ON 41% | alarm OFF | wifi ON
+T+00:06:24 [TIMING] sensor ticks 384 | late now 0.422 ms | max last 10 s 1.516 ms | max 1.732 ms | missed(>10 ms) 0 | logger pid 1490967 rows 46 pending 0 lost 0 restarts 0 | stress OFF
+T+00:06:24 [DEMO] mains power RESTORED
+T+00:06:25 [RELAY] backup battery OFF (simulated relay)
+T+00:06:36 [STATUS] NORMAL | temp 4.51 C | door CLOSED | mains ON | backup OFF 41% | alarm OFF | wifi ON
+T+00:06:36 [TIMING] sensor ticks 396 | late now 0.640 ms | max last 10 s 1.516 ms | max 1.732 ms | missed(>10 ms) 0 | logger pid 1490967 rows 49 pending 0 lost 0 restarts 0 | stress OFF
+T+00:07:05 [STATUS] NORMAL | temp 4.49 C | door CLOSED | mains ON | backup OFF 43% | alarm OFF | wifi ON
+T+00:07:05 [TIMING] sensor ticks 425 | late now 0.870 ms | max last 10 s 1.435 ms | max 1.732 ms | missed(>10 ms) 0 | logger pid 1490967 rows 52 pending 0 lost 0 restarts 0 | stress OFF
+T+00:07:05 [DEMO] quit requested
+VitaGuard stopped. Sensor ticks 426, max lateness 1.732 ms, missed 0. Audit rows written 53, lost 0, logger restarts 0.
+rows: 53  first seq: 1  last seq: 53
+OK: no missing or duplicate rows
+===== scenario 2_kill_logger =====
+T+00:00:00 VitaGuard starting (DEMO TIME 10x). Type 'help' for commands.
+T+00:00:00 [SUPERVISOR] started vg_logger (pid 1536023)
+T+00:00:00 SCHED_FIFO priorities accepted by the OS: sensor 20, alert 18, decision 15, command 13, dashboard 12, log 10, stress 9
+T+00:00:01 [STATUS] NORMAL | temp 4.50 C | door CLOSED | mains ON | backup OFF 100% | alarm OFF | wifi ON
+T+00:00:01 [TIMING] sensor ticks 1 | late now 0.854 ms | max last 10 s 0.854 ms | max 0.854 ms | missed(>10 ms) 0 | logger pid 1536023 rows 0 pending 1 lost 0 restarts 0 | stress OFF
+T+00:00:30 [DEMO] sensor timing statistics reset
+T+00:00:31 [STATUS] NORMAL | temp 4.50 C | door CLOSED | mains ON | backup OFF 100% | alarm OFF | wifi ON
+T+00:00:31 [TIMING] sensor ticks 0 | late now 0.000 ms | max last 10 s 0.000 ms | max 0.000 ms | missed(>10 ms) 0 | logger pid 1536023 rows 4 pending 0 lost 0 restarts 0 | stress OFF
+T+00:01:00 [STATUS] NORMAL | temp 4.48 C | door CLOSED | mains ON | backup OFF 100% | alarm OFF | wifi ON
+T+00:01:00 [TIMING] sensor ticks 29 | late now 0.933 ms | max last 10 s 1.255 ms | max 1.255 ms | missed(>10 ms) 0 | logger pid 1536023 rows 7 pending 0 lost 0 restarts 0 | stress OFF
+T+00:01:00 [DEMO] sent SIGKILL to vg_logger (pid 1536023)
+T+00:01:00 [SUPERVISOR] vg_logger (pid 1536023) was killed by signal 9
+T+00:01:01 [SUPERVISOR] logger died, restarted (#1) - new pid 1540119
+T+00:01:01 [STATUS] NORMAL | temp 4.50 C | door CLOSED | mains ON | backup OFF 100% | alarm OFF | wifi ON
+T+00:01:01 [TIMING] sensor ticks 30 | late now 0.948 ms | max last 10 s 1.255 ms | max 1.255 ms | missed(>10 ms) 0 | logger pid 1540119 rows 7 pending 0 lost 0 restarts 1 | stress OFF
+T+00:01:10 [LOG] lost connection to vg_logger - buffering rows
+T+00:01:12 [LOG] reconnected to the new vg_logger, sending 1 buffered row(s)
+T+00:01:31 [STATUS] NORMAL | temp 4.48 C | door CLOSED | mains ON | backup OFF 100% | alarm OFF | wifi ON
+T+00:01:31 [TIMING] sensor ticks 60 | late now 0.884 ms | max last 10 s 1.372 ms | max 1.372 ms | missed(>10 ms) 0 | logger pid 1540119 rows 10 pending 0 lost 0 restarts 1 | stress OFF
+T+00:01:31 [DEMO] sent SIGKILL to vg_logger (pid 1540119)
+T+00:01:31 [SUPERVISOR] vg_logger (pid 1540119) was killed by signal 9
+T+00:01:31 [SUPERVISOR] logger died, restarted (#2) - new pid 1544215
+T+00:01:32 [STATUS] NORMAL | temp 4.49 C | door CLOSED | mains ON | backup OFF 100% | alarm OFF | wifi ON
+T+00:01:32 [TIMING] sensor ticks 61 | late now 1.262 ms | max last 10 s 1.372 ms | max 1.372 ms | missed(>10 ms) 0 | logger pid 1544215 rows 10 pending 0 lost 0 restarts 2 | stress OFF
+T+00:01:41 [LOG] lost connection to vg_logger - buffering rows
+T+00:01:43 [LOG] reconnected to the new vg_logger, sending 1 buffered row(s)
+T+00:02:02 [STATUS] NORMAL | temp 4.50 C | door CLOSED | mains ON | backup OFF 100% | alarm OFF | wifi ON
+T+00:02:02 [TIMING] sensor ticks 91 | late now 0.952 ms | max last 10 s 1.763 ms | max 1.763 ms | missed(>10 ms) 0 | logger pid 1544215 rows 13 pending 0 lost 0 restarts 2 | stress OFF
+T+00:02:11 [STATUS] NORMAL | temp 4.50 C | door CLOSED | mains ON | backup OFF 100% | alarm OFF | wifi ON
+T+00:02:11 [TIMING] sensor ticks 100 | late now 1.058 ms | max last 10 s 1.763 ms | max 1.763 ms | missed(>10 ms) 0 | logger pid 1544215 rows 14 pending 0 lost 0 restarts 2 | stress OFF
+T+00:02:11 [DEMO] quit requested
+VitaGuard stopped. Sensor ticks 101, max lateness 1.763 ms, missed 0. Audit rows written 15, lost 0, logger restarts 2.
+rows: 15  first seq: 1  last seq: 15
+OK: no missing or duplicate rows
+===== scenario 3_stress_survival =====
+T+00:00:00 VitaGuard starting (DEMO TIME 10x). Type 'help' for commands.
+T+00:00:00 SCHED_FIFO priorities accepted by the OS: sensor 20, alert 18, decision 15, command 13, dashboard 12, log 10, stress 9
+T+00:00:00 [SUPERVISOR] started vg_logger (pid 1589271)
+T+00:00:01 [STATUS] NORMAL | temp 4.51 C | door CLOSED | mains ON | backup OFF 100% | alarm OFF | wifi ON
+T+00:00:01 [TIMING] sensor ticks 1 | late now 1.130 ms | max last 10 s 1.130 ms | max 1.130 ms | missed(>10 ms) 0 | logger pid 1589271 rows 0 pending 1 lost 0 restarts 0 | stress OFF
+T+00:00:30 [STATUS] NORMAL | temp 4.51 C | door CLOSED | mains ON | backup OFF 100% | alarm OFF | wifi ON
+T+00:00:30 [TIMING] sensor ticks 30 | late now 1.093 ms | max last 10 s 1.484 ms | max 1.484 ms | missed(>10 ms) 0 | logger pid 1589271 rows 3 pending 0 lost 0 restarts 0 | stress OFF
+T+00:00:30 [DEMO] sensor timing statistics reset
+T+00:00:30 [DEMO] CPU stress ON (4 hog threads at priority 9)
+T+00:00:31 [STATUS] NORMAL | temp 4.50 C | door CLOSED | mains ON | backup OFF 100% | alarm OFF | wifi ON
+T+00:00:31 [TIMING] sensor ticks 0 | late now 0.000 ms | max last 10 s 0.000 ms | max 0.000 ms | missed(>10 ms) 0 | logger pid 1589271 rows 4 pending 0 lost 0 restarts 0 | stress ON
+T+00:01:01 [STATUS] NORMAL | temp 4.51 C | door CLOSED | mains ON | backup OFF 100% | alarm OFF | wifi ON
+T+00:01:01 [TIMING] sensor ticks 30 | late now 0.691 ms | max last 10 s 14.689 ms | max 14.689 ms | missed(>10 ms) 1 | logger pid 1589271 rows 7 pending 0 lost 0 restarts 0 | stress ON
+T+00:01:21 [STATUS] NORMAL | temp 4.51 C | door CLOSED | mains ON | backup OFF 100% | alarm OFF | wifi ON
+T+00:01:21 [TIMING] sensor ticks 50 | late now 0.585 ms | max last 10 s 14.689 ms | max 14.689 ms | missed(>10 ms) 1 | logger pid 1589271 rows 9 pending 0 lost 0 restarts 0 | stress ON
+T+00:01:21 [DEMO] mains power CUT
+T+00:01:32 [STATUS] NORMAL | temp 4.93 C | door CLOSED | mains OFF | backup OFF 100% | alarm OFF | wifi ON
+T+00:01:32 [TIMING] sensor ticks 61 | late now 0.644 ms | max last 10 s 14.689 ms | max 14.689 ms | missed(>10 ms) 1 | logger pid 1589271 rows 11 pending 0 lost 0 restarts 0 | stress ON
+T+00:02:02 [STATUS] NORMAL | temp 6.10 C | door CLOSED | mains OFF | backup OFF 100% | alarm OFF | wifi ON
+T+00:02:02 [TIMING] sensor ticks 91 | late now 0.634 ms | max last 10 s 14.689 ms | max 14.689 ms | missed(>10 ms) 1 | logger pid 1589271 rows 14 pending 0 lost 0 restarts 0 | stress ON
+T+00:02:33 [STATUS] NORMAL | temp 7.40 C | door CLOSED | mains OFF | backup OFF 100% | alarm OFF | wifi ON
+T+00:02:33 [TIMING] sensor ticks 122 | late now 0.740 ms | max last 10 s 1.350 ms | max 14.689 ms | missed(>10 ms) 1 | logger pid 1589271 rows 17 pending 0 lost 0 restarts 0 | stress ON
+T+00:03:03 [STATUS] NORMAL | temp 8.65 C | door CLOSED | mains OFF | backup OFF 100% | alarm OFF | wifi ON
+T+00:03:03 [TIMING] sensor ticks 152 | late now 0.983 ms | max last 10 s 2.838 ms | max 14.689 ms | missed(>10 ms) 1 | logger pid 1589271 rows 20 pending 0 lost 0 restarts 0 | stress ON
+T+00:03:17 [STATUS] NORMAL -> WARNING: temp 9.2 C above 8 C for 30 s
+T+00:03:17 [SIMULATED SMS] to health worker: Fridge 1 WARNING: temp 9.2 C above 8 C for 30 s. Please check the fridge.
+T+00:03:33 [STATUS] WARNING | temp 9.82 C | door CLOSED | mains OFF | backup OFF 100% | alarm OFF | wifi ON
+T+00:03:33 [TIMING] sensor ticks 182 | late now 0.784 ms | max last 10 s 9.453 ms | max 14.689 ms | missed(>10 ms) 1 | logger pid 1589271 rows 24 pending 0 lost 0 restarts 0 | stress ON
+T+00:03:47 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 WARNING: temp 10.3 C above 8 C for 60 s. Please check the fridge.
+T+00:04:04 [STATUS] WARNING | temp 10.99 C | door CLOSED | mains OFF | backup OFF 100% | alarm OFF | wifi ON
+T+00:04:04 [TIMING] sensor ticks 213 | late now 0.873 ms | max last 10 s 9.453 ms | max 14.689 ms | missed(>10 ms) 1 | logger pid 1589271 rows 27 pending 0 lost 0 restarts 0 | stress ON
+T+00:04:17 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 WARNING: temp 11.6 C above 8 C for 90 s. Please check the fridge.
+T+00:04:34 [STATUS] WARNING | temp 12.22 C | door CLOSED | mains OFF | backup OFF 100% | alarm OFF | wifi ON
+T+00:04:34 [TIMING] sensor ticks 243 | late now 0.793 ms | max last 10 s 49.119 ms | max 49.119 ms | missed(>10 ms) 3 | logger pid 1589271 rows 30 pending 0 lost 0 restarts 0 | stress ON
+T+00:04:47 [STATUS] WARNING -> CRITICAL: temp 12.8 C above 8 C for 120 s
+T+00:04:47 [SIMULATED SMS] to health worker: Fridge 1 CRITICAL: temp 12.8 C above 8 C for 120 s. Backup battery + alarm ON.
+T+00:04:47 [SIMULATED SMS] to district hospital: Fridge 1 CRITICAL: temp 12.8 C above 8 C for 120 s. Health worker notified.
+T+00:04:47 [RELAY] backup battery ON (simulated relay)
+T+00:04:47 [ALARM] local alarm ON (simulated buzzer and light)
+T+00:04:57 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 CRITICAL: temp 12.0 C above 8 C for 130 s. Backup battery + alarm ON.
+T+00:04:57 [SIMULATED SMS] to district hospital: (reminder) still Fridge 1 CRITICAL: temp 12.0 C above 8 C for 130 s. Health worker notified.
+T+00:05:04 [STATUS] CRITICAL | temp 11.48 C | door CLOSED | mains OFF | backup ON 93% | alarm ON | wifi ON
+T+00:05:04 [TIMING] sensor ticks 273 | late now 0.910 ms | max last 10 s 49.119 ms | max 49.119 ms | missed(>10 ms) 3 | logger pid 1589271 rows 36 pending 0 lost 0 restarts 0 | stress ON
+T+00:05:07 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 CRITICAL: temp 11.3 C above 8 C for 140 s. Backup battery + alarm ON.
+T+00:05:07 [SIMULATED SMS] to district hospital: (reminder) still Fridge 1 CRITICAL: temp 11.3 C above 8 C for 140 s. Health worker notified.
+T+00:05:17 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 CRITICAL: temp 10.4 C above 8 C for 150 s. Backup battery + alarm ON.
+T+00:05:17 [SIMULATED SMS] to district hospital: (reminder) still Fridge 1 CRITICAL: temp 10.4 C above 8 C for 150 s. Health worker notified.
+T+00:05:27 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 CRITICAL: temp 9.6 C above 8 C for 160 s. Backup battery + alarm ON.
+T+00:05:27 [SIMULATED SMS] to district hospital: (reminder) still Fridge 1 CRITICAL: temp 9.6 C above 8 C for 160 s. Health worker notified.
+T+00:05:34 [STATUS] CRITICAL | temp 9.02 C | door CLOSED | mains OFF | backup ON 81% | alarm ON | wifi ON
+T+00:05:34 [TIMING] sensor ticks 303 | late now 0.817 ms | max last 10 s 49.119 ms | max 49.119 ms | missed(>10 ms) 3 | logger pid 1589271 rows 39 pending 0 lost 0 restarts 0 | stress ON
+T+00:05:37 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 CRITICAL: temp 8.8 C above 8 C for 170 s. Backup battery + alarm ON.
+T+00:05:37 [SIMULATED SMS] to district hospital: (reminder) still Fridge 1 CRITICAL: temp 8.8 C above 8 C for 170 s. Health worker notified.
+T+00:05:47 [SIMULATED SMS] to health worker: (reminder) still Fridge 1 CRITICAL: recovering: 1/10 s inside 2-8 C. Backup battery + alarm ON.
+T+00:05:47 [SIMULATED SMS] to district hospital: (reminder) still Fridge 1 CRITICAL: recovering: 1/10 s inside 2-8 C. Health worker notified.
+T+00:05:56 [STATUS] CRITICAL -> NORMAL: all readings within limits
+T+00:05:56 [SIMULATED SMS] to health worker: Fridge 1 back to NORMAL (7.2 C). Event report #1 in events.log: vaccines flagged for your review.
+T+00:05:56 [ALARM] local alarm OFF (simulated buzzer and light)
+T+00:05:56 [REPORT] event report #1 written to events.log
+T+00:06:05 [STATUS] NORMAL | temp 6.50 C | door CLOSED | mains OFF | backup ON 69% | alarm OFF | wifi ON
+T+00:06:05 [TIMING] sensor ticks 334 | late now 0.640 ms | max last 10 s 6.701 ms | max 49.119 ms | missed(>10 ms) 3 | logger pid 1589271 rows 44 pending 0 lost 0 restarts 0 | stress ON
+T+00:06:35 [STATUS] NORMAL | temp 4.99 C | door CLOSED | mains OFF | backup ON 57% | alarm OFF | wifi ON
+T+00:06:35 [TIMING] sensor ticks 364 | late now 0.843 ms | max last 10 s 6.701 ms | max 49.119 ms | missed(>10 ms) 3 | logger pid 1589271 rows 47 pending 0 lost 0 restarts 0 | stress ON
+T+00:07:05 [STATUS] NORMAL | temp 4.99 C | door CLOSED | mains OFF | backup ON 45% | alarm OFF | wifi ON
+T+00:07:05 [TIMING] sensor ticks 394 | late now 0.681 ms | max last 10 s 6.701 ms | max 49.119 ms | missed(>10 ms) 3 | logger pid 1589271 rows 50 pending 0 lost 0 restarts 0 | stress ON
+T+00:07:36 [STATUS] NORMAL | temp 4.99 C | door CLOSED | mains OFF | backup ON 32% | alarm OFF | wifi ON
+T+00:07:36 [TIMING] sensor ticks 425 | late now 1.158 ms | max last 10 s 4.883 ms | max 49.119 ms | missed(>10 ms) 3 | logger pid 1589271 rows 53 pending 0 lost 0 restarts 0 | stress ON
+T+00:08:06 [STATUS] NORMAL | temp 4.99 C | door CLOSED | mains OFF | backup ON 20% | alarm OFF | wifi ON
+T+00:08:06 [TIMING] sensor ticks 455 | late now 0.716 ms | max last 10 s 4.883 ms | max 49.119 ms | missed(>10 ms) 3 | logger pid 1589271 rows 56 pending 0 lost 0 restarts 0 | stress ON
+T+00:08:07 [SURVIVAL] battery 19.9% < 20%: SURVIVAL MODE ON - WiFi OFF, dashboard refresh every 5 s
+T+00:08:07 [SIMULATED SMS] to health worker: Fridge 1 backup battery low (19.9%): survival mode ON to keep the compressor running longer.
+T+00:08:57 [STATUS] NORMAL +SURVIVAL MODE | temp 5.00 C | door CLOSED | mains OFF | backup ON 15% | alarm OFF | wifi OFF
+T+00:08:57 [TIMING] sensor ticks 506 | late now 0.656 ms | max last 10 s 1.297 ms | max 49.119 ms | missed(>10 ms) 3 | logger pid 1589271 rows 62 pending 0 lost 0 restarts 0 | stress ON
+T+00:09:47 [STATUS] NORMAL +SURVIVAL MODE | temp 4.99 C | door CLOSED | mains OFF | backup ON 10% | alarm OFF | wifi OFF
+T+00:09:47 [TIMING] sensor ticks 556 | late now 0.698 ms | max last 10 s 15.846 ms | max 49.119 ms | missed(>10 ms) 4 | logger pid 1589271 rows 67 pending 0 lost 0 restarts 0 | stress ON
+T+00:09:47 [DEMO] CPU stress OFF
+T+00:09:47 [DEMO] mains power RESTORED
+T+00:09:47 [STATUS] NORMAL +SURVIVAL MODE | temp 4.99 C | door CLOSED | mains ON | backup ON 10% | alarm OFF | wifi OFF
+T+00:09:47 [TIMING] sensor ticks 556 | late now 0.698 ms | max last 10 s 15.846 ms | max 49.119 ms | missed(>10 ms) 4 | logger pid 1589271 rows 67 pending 0 lost 0 restarts 0 | stress OFF
+T+00:09:48 [RELAY] backup battery OFF (simulated relay)
+T+00:09:48 [SURVIVAL] survival mode OFF - WiFi ON, normal dashboard refresh
+T+00:10:17 [DEMO] quit requested
+T+00:10:18 [STATUS] NORMAL | temp 4.51 C | door CLOSED | mains ON | backup OFF 12% | alarm OFF | wifi ON
+T+00:10:18 [TIMING] sensor ticks 587 | late now 1.525 ms | max last 10 s 15.846 ms | max 49.119 ms | missed(>10 ms) 4 | logger pid 1589271 rows 73 pending 0 lost 0 restarts 0 | stress OFF
+VitaGuard stopped. Sensor ticks 587, max lateness 49.119 ms, missed 4. Audit rows written 74, lost 0, logger restarts 0.
+rows: 74  first seq: 1  last seq: 74
+OK: no missing or duplicate rows

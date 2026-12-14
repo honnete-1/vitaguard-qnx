@@ -1,0 +1,54 @@
+==================== VitaGuard event report #1 ====================
+Fridge              : Fridge 1 (simulated sensors)
+Start (wall clock)  : 2026-12-14 14:58:52
+End   (wall clock)  : 2026-12-14 14:59:09
+Fridge time         : T+00:02:26 -> T+00:05:07 (2.7 min)   [DEMO TIME 10x]
+Worst status        : CRITICAL
+Max temperature     : 12.9 C
+Min temperature     : 7.2 C
+Minutes above 8 C   : 3.0  (counted from when it first exceeded 8 C)
+Minutes below 2 C   : 0.0
+Timeline (fridge time):
+  T+00:02:26  event start: temp 9.3 C, mains OFF, door CLOSED
+  T+00:02:26  status -> WARNING (9.3 C)
+  T+00:02:26  SMS sent to health worker
+  T+00:03:56  2 reminder SMS sent while WARNING
+  T+00:03:56  status -> CRITICAL (12.9 C)
+  T+00:03:56  SMS sent to health worker + district hospital
+  T+00:03:56  backup battery ON (100%)
+  T+00:03:56  local alarm ON
+  T+00:05:07  7 reminder SMS sent while CRITICAL
+  T+00:05:07  status -> NORMAL (7.2 C)
+  T+00:05:07  local alarm OFF
+Vaccines in this fridge: flag for health-worker review (check Vaccine Vial
+Monitors and national guidelines) before use.
+This system supports the decision; it does not make it.
+=====================================================================
+
+==================== VitaGuard event report #1 ====================
+Fridge              : Fridge 1 (simulated sensors)
+Start (wall clock)  : 2026-12-14 14:59:55
+End   (wall clock)  : 2026-12-14 15:00:11
+Fridge time         : T+00:03:17 -> T+00:05:56 (2.6 min)   [DEMO TIME 10x]
+Worst status        : CRITICAL
+Max temperature     : 12.8 C
+Min temperature     : 7.2 C
+Minutes above 8 C   : 3.0  (counted from when it first exceeded 8 C)
+Minutes below 2 C   : 0.0
+Timeline (fridge time):
+  T+00:03:17  event start: temp 9.2 C, mains OFF, door CLOSED
+  T+00:03:17  status -> WARNING (9.2 C)
+  T+00:03:17  SMS sent to health worker
+  T+00:04:47  2 reminder SMS sent while WARNING
+  T+00:04:47  status -> CRITICAL (12.8 C)
+  T+00:04:47  SMS sent to health worker + district hospital
+  T+00:04:47  backup battery ON (100%)
+  T+00:04:47  local alarm ON
+  T+00:05:56  6 reminder SMS sent while CRITICAL
+  T+00:05:56  status -> NORMAL (7.2 C)
+  T+00:05:56  local alarm OFF
+Vaccines in this fridge: flag for health-worker review (check Vaccine Vial
+Monitors and national guidelines) before use.
+This system supports the decision; it does not make it.
+=====================================================================
+

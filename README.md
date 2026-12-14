@@ -73,10 +73,12 @@ Full beginner explanation of every file: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORK
    process. When it crashes (`kill_logger`, or `slay vg_logger`), the
    controller keeps sensing and deciding. The supervisor restarts the logger,
    and the demo shows the sensor timing unaffected.
-2. **Deterministic priority scheduling, measured live.** The sensor thread at
-   priority 20 keeps its 100 ms schedule while low-priority (9) threads load
-   every CPU core. The dashboard shows the measured lateness. We report those
-   numbers as measured, including QEMU's virtualisation jitter.
+2. **Priority scheduling you can see.** Every thread runs under `SCHED_FIFO` at
+   its planned priority, and QNX's own `pidin` shows it (sensor `20f`, ...,
+   stress `9f`; see [docs/results/qnx800-qemu/pidin_threads.txt](docs/results/qnx800-qemu/pidin_threads.txt)).
+   The sensor's lateness is measured on every tick and shown live. We report the
+   numbers exactly as measured, including the jitter caused by running QNX under
+   software emulation (see "Measured results").
 3. **Synchronous message passing** makes "the row is written" a guarantee:
    `MsgSend()` returns only after the logger's `MsgReply()`.
 
@@ -88,14 +90,23 @@ QNX for the microkernel isolation and its native message passing.)
 |---|---|---|---|
 | Linux build in **WSL 1** (Windows 10, i7-10510U, 8 hog threads) | max 1.4–1.8 ms, 0 missed | max 54–60 ms late; 179–254 of ~620 ticks missed | 2 crashes, restarted in < 1 s, 0 rows lost, timing unchanged (max 1.4 ms) |
 | Linux build in **WSL 2** (Ubuntu 24.04, kernel 6.18, gcc 13.3, run as root, same PC) | max 0.72 ms, 0 missed | max 4.5 ms late, 0 of 580 ticks missed | 2 crashes, restarted in < 1 s, 0 rows lost, timing unchanged (max 0.37 ms) |
-| **QNX 8.0 in QEMU** | `TODO: measure` | `TODO: measure` | `TODO: measure` |
+| **QNX 8.0.0 in QEMU 8.2**, software emulation (no KVM), 4 vCPUs, 1 GB, same PC, 4 hog threads | max 1.7–2.9 ms, 0 missed (5 runs) | mostly < 7 ms late; **2 and 4** of ~555 stressed ticks missed in 2 runs (worst 38 ms and 49 ms) | 2 × SIGKILL and 1 × `slay`: restarted in ≤ 1 s, 0 rows lost, max lateness 1.8–2.9 ms |
 
-Note: WSL 1 accepts the `SCHED_FIFO` calls, but WSL 1 is not a real Linux
-kernel. The Windows scheduler underneath does not apply those priorities, which
-explains the misses under load. VitaGuard detects WSL 1 and says so on the
-dashboard. WSL 2 is a real Linux kernel, so as root the priorities are enforced
-and the sensor keeps its schedule under load: Linux can do this too. The QNX
-row is what the demo is for.
+Raw QNX output (scenario logs, audit CSVs, `events.log`, `pidin`):
+[docs/results/qnx800-qemu/](docs/results/qnx800-qemu/). Measured 14 Dec 2026.
+
+How to read this honestly:
+- **WSL 1** accepts the `SCHED_FIFO` calls but is not a real Linux kernel. The
+  Windows scheduler underneath does not apply those priorities, which explains
+  the misses under load. VitaGuard detects WSL 1 and says so on the dashboard.
+- **WSL 2** is a real Linux kernel, so as root the priorities are enforced and
+  the sensor keeps its schedule under load. Linux can do this too.
+- **QNX** here runs on *emulated* CPUs: QEMU without KVM, inside the WSL 2 VM,
+  on Windows 10, which cannot pass VT-x into WSL 2. The host can pause an
+  emulated CPU at any moment, and QNX can neither see nor prevent that. This is
+  the likely cause of the few large spikes, but we have not proven it. On this
+  PC, Linux in WSL 2 had tighter timing than QNX under emulation. We have not
+  measured QNX with KVM or on real hardware.
 
 ## Build and run
 
@@ -119,8 +130,10 @@ make qnx                                 # qcc -Vgcc_ntox86_64 -> build/qnx-x86_
 scp build/qnx-x86_64/* root@<vm-ip>:/data/vitaguard/
 ssh -t root@<vm-ip> 'cd /data/vitaguard && ./vitaguard'
 ```
-`TODO`: these QNX steps have not yet been run on the author's machine (licence
-and SDP install pending). See the "Verified run" section in the setup guide.
+Verified on 14 Dec 2026: `make qnx` gives 0 warnings with qcc (gcc 12.2), and
+all 3 scenarios pass inside QNX 8.0.0. This PC needed two QEMU workarounds
+(no KVM, and a CPU model that keeps sshd from crashing); both are in the
+"Verified run" section of the setup guide.
 
 ## Demo commands
 | Command | Effect |
