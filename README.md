@@ -1,12 +1,16 @@
 # VitaGuard: a vaccine fridge controller on QNX
 
-VitaGuard watches a vaccine fridge and, when it leaves the safe 2–8 °C range,
+VitaGuard watches a vaccine fridge and, when it leaves the recommended 2–8 °C range,
 **senses, decides and acts locally, without internet**: it switches on a backup
 battery, sounds a local alarm, sends (simulated) SMS alerts, keeps an audit log
 that survives crashes, and writes an incident report for the health worker.
 
 Built for the QNX Global Hackathon 2026 (Robotics & Medical).
 Runs on **QNX SDP 8.0** (in QEMU) and, for quick logic tests, on Linux.
+
+- **QNX version:** QNX SDP 8.0 (QNX 8.0.0)
+- **Target:** QEMU x86_64 (software emulation on a Windows 10 PC; no Raspberry Pi used)
+- **Toolchain:** qcc (`qcc -Vgcc_ntox86_64`, gcc 12.2.0). Build command: `make qnx`
 
 ---
 
